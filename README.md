@@ -3,11 +3,8 @@
 Bootstrap script for new Debian/Ubuntu servers. Run it as root right after first login:
 
 ```bash
-sudo bash init.sh
+curl -fsSL https://raw.githubusercontent.com/Fricofresh/server-init/main/init.sh | bash
 ```
-
-Licensed under the [MIT License](LICENSE).
-
 User, SSH key URL and timezone are configured at the top of the script you might want to change it:
 
 ```bash
@@ -36,3 +33,9 @@ TIMEZONE="Europe/Berlin"
 - If `$NEW_USER` already exists, the script only ensures keys/zsh/oh-my-zsh are in place — it skips `adduser`.
 - `set -euo pipefail` is on: any failing step aborts the script with a clear exit code.
 - Reboot recommended after first run. Keep your provider's console/recovery access as a safety net for the first login.
+
+## Disclaimer
+
+Made almost entirely by AI.
+
+Licensed under the [MIT License](LICENSE).
