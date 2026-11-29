@@ -93,11 +93,12 @@ BANNER
 fi
 
 # ------------------------------------------------------------------ lsd ---
-if LSD_VERSION=$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/lsd-rs/lsd/releases/latest 2>/dev/null); then
-  LSD_VERSION=${LSD_VERSION#v} # deb assets are named without the 'v' prefix, e.g. lsd_1.2.0_amd64.deb
+if LSD_TAG=$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/lsd-rs/lsd/releases/latest 2>/dev/null); then
+  LSD_TAG=${LSD_TAG##*/} # .../tag/v1.2.0 -> v1.2.0 (tag keeps the 'v' in download URLs)
+  LSD_VERSION=${LSD_TAG#v} # deb assets are named without the 'v' prefix, e.g. lsd_1.2.0_amd64.deb
   LSD_ARCH=$(dpkg --print-architecture)
   if curl -fsSL -o /tmp/lsd.deb \
-    "https://github.com/lsd-rs/lsd/releases/download/${LSD_VERSION}/lsd_${LSD_VERSION}_${LSD_ARCH}.deb" \
+    "https://github.com/lsd-rs/lsd/releases/download/${LSD_TAG}/lsd_${LSD_VERSION}_${LSD_ARCH}.deb" \
     && nala install -y /tmp/lsd.deb; then
     rm -f /tmp/lsd.deb
   else
