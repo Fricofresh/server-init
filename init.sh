@@ -154,4 +154,4 @@ if [[ "$(timedatectl show -p NTPSynchronized --value 2>/dev/null)" != "yes" ]]; 
   systemctl enable --now chrony
 fi
 
-echo "Done. Log in as $NEW_USER and run 'passwd' to set your password (needed for sudo). Reboot recommended."
+echo "Done. Change the password for $NEW_USER by running 'passwd $NEW_USER' to set your password. Reboot recommended."
